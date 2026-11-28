@@ -4,157 +4,704 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kerala Family Holiday</title>
+<meta name="theme-color" content="#123d35">
+<title>Kerala Family Escape | December 2026</title>
+
 <style>
+:root{
+--green:#123d35;
+--green2:#245e4d;
+--cream:#f8f6ef;
+--gold:#cba66b;
+--text:#293c32;
+--muted:#77847c;
+--white:#fff;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#faf9f5;color:#263b32}
-nav{background:#123d35;color:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center}
-nav h2{font-family:Georgia,serif}
-nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
-.hero{height:570px;background:linear-gradient(90deg,#092d25c9,#092d2540),url('https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=1800') center/cover;display:flex;align-items:center;padding:8%;color:white}
-.hero h1{font:76px Georgia;margin:15px 0}
-.hero p{font-size:19px;max-width:550px}
-.tag{display:inline-block;border:1px solid white;border-radius:30px;padding:9px 16px;margin:8px 5px 0 0}
-.stats{display:flex;justify-content:space-around;background:white;padding:30px;max-width:1000px;margin:-35px auto 0;position:relative;border-radius:15px;box-shadow:0 8px 30px #0001}
-.stats div{text-align:center}
-.stats strong{display:block;font:30px Georgia;color:#17624e}
-section{padding:75px 8%}
-h2.section{font:44px Georgia;color:#123d35}
-.subtitle{color:#718078;max-width:700px;line-height:1.7}
-.route{background:#f0eee4;text-align:center}
-.route-items{display:flex;justify-content:space-around;flex-wrap:wrap;gap:25px;margin-top:35px}
-.route-items div{font:21px Georgia;color:#17624e}
-.days{background:white}
-.day{border:1px solid #e1e8e1;border-radius:12px;margin:15px 0;overflow:hidden}
-.day button{width:100%;padding:20px;text-align:left;border:0;background:white;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:#123d35;font-size:17px}
-.day button:hover{background:#f0f7f2}
-.content{display:none;padding:5px 25px 25px;line-height:1.8;color:#596b60}
-.content.show{display:block}
-.stay{background:#f5f0e4;padding:15px;border-left:4px solid #c99e57;margin-top:15px}
-.hotels{background:#f1f3ed}
-.hotel-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.hotel{background:white;padding:25px;border-radius:12px}
-.hotel h3{font:25px Georgia;color:#17624e}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
-.card{background:#204c40;color:white;border-radius:12px;overflow:hidden}
-.card img{width:100%;height:200px;object-fit:cover}
-.card div{padding:18px}
-.card h3{font:24px Georgia}
-.details{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.box{background:#f1f3ed;padding:22px;border-radius:12px;line-height:1.8}
-footer{background:#10362e;color:white;text-align:center;padding:35px}
-@media(max-width:700px){
-.hero h1{font-size:53px}
-.hero{height:480px}
-.stats{margin:0 12px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
-section{padding:55px 6%}
-h2.section{font-size:35px}
-.hotel-grid,.cards,.details{grid-template-columns:1fr}
-nav{flex-wrap:wrap}
-nav a{margin:5px}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:var(--cream);
+color:var(--text);
+}
+button{font-family:inherit}
+img{display:block;width:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+
+/* NAVIGATION */
+
+nav{
+position:sticky;
+top:0;
+z-index:100;
+background:#123d35;
+color:white;
+padding:16px 6%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+box-shadow:0 3px 15px #0002;
+}
+.logo{
+font:25px Georgia,serif;
+letter-spacing:1px;
+white-space:nowrap;
+}
+.navlinks{
+display:flex;
+gap:8px;
+}
+.navlinks button{
+background:none;
+border:0;
+color:#e3eae4;
+padding:11px 13px;
+border-radius:7px;
+font-size:13px;
+cursor:pointer;
+white-space:nowrap;
+}
+.navlinks button:hover,
+.navlinks button.active{
+background:#ffffff18;
+color:#eacb94;
+}
+
+/* PAGE SYSTEM */
+
+.page{
+display:none;
+min-height:70vh;
+animation:fade .35s ease;
+}
+.page.active{display:block}
+@keyframes fade{
+from{opacity:0;transform:translateY(7px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+/* HOME HERO */
+
+.hero{
+min-height:580px;
+background:
+linear-gradient(90deg,#092d25db,#092d2530),
+url('https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=2000&q=85')
+center/cover;
+display:flex;
+align-items:center;
+padding:75px 9%;
+color:white;
+}
+.hero-content{max-width:690px}
+.eyebrow{
+color:#e8c991;
+letter-spacing:3px;
+font-size:12px;
+font-weight:bold;
+}
+.hero h1{
+font:clamp(52px,8vw,88px)/.98 Georgia,serif;
+margin:20px 0;
+}
+.hero p{
+font-size:17px;
+line-height:1.8;
+max-width:550px;
+color:#e9eee9;
+}
+.pill{
+display:inline-block;
+border:1px solid #ffffff80;
+border-radius:30px;
+padding:9px 15px;
+margin:7px 5px 0 0;
+font-size:12px;
+}
+.primary-btn{
+background:#d1ad75;
+color:#18392e;
+border:0;
+padding:15px 24px;
+border-radius:7px;
+font-weight:bold;
+cursor:pointer;
+margin-top:23px;
+font-size:14px;
+}
+.primary-btn:hover{background:#e8c991}
+
+/* COUNTDOWN */
+
+.countdown-section{
+background:var(--green);
+color:white;
+text-align:center;
+padding:43px 20px;
+}
+.countdown-section h2{
+font:34px Georgia,serif;
+margin:0 0 8px;
+}
+.countdown-section p{color:#d1ded6;font-size:13px}
+.countdown{
+display:flex;
+justify-content:center;
+gap:13px;
+margin:25px auto;
+}
+.time-box{
+background:#ffffff12;
+border:1px solid #ffffff30;
+padding:17px 12px;
+border-radius:12px;
+width:105px;
+}
+.time-box strong{
+display:block;
+font:37px Georgia,serif;
+color:#e8c991;
+}
+.time-box span{
+font-size:10px;
+letter-spacing:2px;
+color:#d8e4dc;
+}
+
+/* GENERAL */
+
+.container{
+max-width:1100px;
+margin:auto;
+padding:65px 25px;
+}
+.kicker{
+color:#6d9278;
+font-weight:bold;
+font-size:11px;
+letter-spacing:2px;
+text-transform:uppercase;
+}
+.heading{
+font:clamp(34px,5vw,47px) Georgia,serif;
+color:var(--green);
+margin:12px 0;
+}
+.intro{
+color:var(--muted);
+line-height:1.8;
+max-width:700px;
+}
+.stats{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+max-width:1000px;
+margin:-25px auto 0;
+position:relative;
+background:white;
+border-radius:14px;
+padding:25px;
+box-shadow:0 8px 30px #00000012;
+}
+.stat{text-align:center}
+.stat strong{
+display:block;
+font:32px Georgia,serif;
+color:var(--green);
+}
+.stat span{
+font-size:10px;
+letter-spacing:1px;
+color:var(--muted);
+text-transform:uppercase;
+}
+
+/* HOME CARDS */
+
+.home-links{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+margin-top:32px;
+}
+.home-card{
+background:white;
+border-radius:13px;
+overflow:hidden;
+cursor:pointer;
+border:1px solid #e8eae3;
+transition:.2s;
+}
+.home-card:hover{
+transform:translateY(-4px);
+box-shadow:0 10px 25px #00000010;
+}
+.home-card img{height:175px}
+.home-card-content{padding:19px}
+.home-card h3{
+font:23px Georgia,serif;
+color:var(--green);
+margin:0 0 8px;
+}
+.home-card p{
+font-size:13px;
+line-height:1.6;
+color:var(--muted);
+}
+.open-link{
+color:#54816b;
+font-weight:bold;
+font-size:12px;
+}
+
+/* ITINERARY */
+
+.day{
+border:1px solid #e3e8e0;
+border-radius:13px;
+margin:14px 0;
+background:white;
+overflow:hidden;
+}
+.day-button{
+display:flex;
+align-items:center;
+gap:15px;
+width:100%;
+padding:19px;
+border:0;
+background:white;
+text-align:left;
+cursor:pointer;
+color:var(--green);
+}
+.day-button:hover{background:#f5f8f4}
+.day-number{
+min-width:50px;
+height:50px;
+display:grid;
+place-items:center;
+background:#e5efe8;
+border-radius:10px;
+font:23px Georgia,serif;
+}
+.day-info{flex:1}
+.day-info strong{
+display:block;
+font:21px Georgia,serif;
+}
+.day-info small{
+display:block;
+color:var(--muted);
+font-size:11px;
+margin-top:5px;
+line-height:1.5;
+}
+.arrow{font-size:22px;transition:.2s}
+.day.open .arrow{transform:rotate(180deg)}
+.day-content{
+display:none;
+padding:0 25px 25px 84px;
+font-size:14px;
+line-height:1.8;
+color:#64736a;
+}
+.day.open .day-content{display:block}
+.day-content ul{padding-left:20px}
+.stay{
+padding:15px;
+background:#f6f1e5;
+border-left:4px solid var(--gold);
+margin-top:17px;
+border-radius:5px;
+color:var(--text);
+}
+.stay strong{display:block;color:var(--green)}
+
+/* DESTINATIONS */
+
+.destination{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:35px;
+align-items:center;
+margin:35px 0 55px;
+}
+.destination:nth-child(even) .destination-photo{order:2}
+.destination-photo{
+height:310px;
+border-radius:14px;
+overflow:hidden;
+}
+.destination-photo img{height:100%}
+.destination h3{
+font:33px Georgia,serif;
+color:var(--green);
+margin:10px 0;
+}
+.destination p{
+color:var(--muted);
+font-size:14px;
+line-height:1.9;
+}
+.destination small{
+color:#719078;
+letter-spacing:2px;
+font-weight:bold;
+text-transform:uppercase;
+}
+.visit-tag{
+display:inline-block;
+background:#e6eee5;
+color:#416d54;
+padding:7px 11px;
+margin:4px;
+border-radius:20px;
+font-size:11px;
+}
+
+/* HOTELS */
+
+.hotel-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:23px;
+margin-top:30px;
+}
+.hotel{
+background:white;
+border-radius:14px;
+overflow:hidden;
+border:1px solid #e8eae3;
+}
+.hotel img{height:230px}
+.hotel-info{padding:22px}
+.hotel small{
+color:#719078;
+font-size:10px;
+font-weight:bold;
+letter-spacing:1.5px;
+text-transform:uppercase;
+}
+.hotel h3{
+font:25px Georgia,serif;
+color:var(--green);
+margin:10px 0;
+}
+.hotel p{
+color:var(--muted);
+font-size:13px;
+line-height:1.7;
+}
+.hotel-label{
+display:inline-block;
+background:#edf2e9;
+color:#426d50;
+padding:7px 10px;
+font-size:11px;
+border-radius:5px;
+}
+
+/* DETAILS */
+
+.detail-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:18px;
+margin-top:30px;
+}
+.detail-box{
+background:white;
+border:1px solid #e5e9e1;
+border-radius:13px;
+padding:23px;
+}
+.detail-box h3{
+font:24px Georgia,serif;
+color:var(--green);
+margin:0 0 13px;
+}
+.detail-box ul{
+padding-left:20px;
+font-size:13px;
+color:var(--muted);
+line-height:2;
+}
+.detail-box p{
+font-size:13px;
+color:var(--muted);
+line-height:1.8;
+}
+.notice{
+background:#f4eee0;
+padding:18px;
+border-radius:9px;
+color:#64736a;
+font-size:13px;
+line-height:1.8;
+margin-top:22px;
+}
+
+/* FOOTER */
+
+footer{
+background:#092d25;
+color:white;
+text-align:center;
+padding:35px 20px;
+}
+footer h2{font:29px Georgia,serif}
+footer p{color:#d0ded6;font-size:12px}
+
+/* MOBILE */
+
+@media(max-width:750px){
+nav{
+display:block;
+padding:13px 15px;
+}
+.logo{
+font-size:22px;
+margin-bottom:11px;
+}
+.navlinks{
+overflow-x:auto;
+gap:5px;
+scrollbar-width:none;
+}
+.navlinks button{
+padding:10px 12px;
+font-size:11px;
+}
+.hero{
+min-height:480px;
+padding:55px 23px;
+background-position:60% center;
+}
+.hero h1{font-size:57px}
+.hero p{font-size:14px}
+.countdown-section{padding:35px 10px}
+.countdown-section h2{font-size:28px}
+.countdown{gap:7px}
+.time-box{width:76px;padding:14px 5px}
+.time-box strong{font-size:28px}
+.time-box span{font-size:8px;letter-spacing:1px}
+.stats{
+margin:0 12px;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+border-radius:0 0 12px 12px;
+padding:22px 10px;
+}
+.stat strong{font-size:27px}
+.container{padding:48px 18px}
+.heading{font-size:35px}
+.home-links{grid-template-columns:1fr}
+.home-card{
+display:grid;
+grid-template-columns:115px 1fr;
+}
+.home-card img{height:100%;min-height:145px}
+.home-card-content{padding:14px}
+.home-card h3{font-size:20px}
+.home-card p{font-size:12px}
+.day-button{padding:13px 10px;gap:10px}
+.day-number{min-width:42px;height:43px;font-size:19px}
+.day-info strong{font-size:16px}
+.day-info small{font-size:10px}
+.day-content{padding:0 15px 20px;font-size:13px}
+.destination{
+grid-template-columns:1fr;
+gap:15px;
+margin:30px 0 45px;
+}
+.destination:nth-child(even) .destination-photo{order:0}
+.destination-photo{height:225px}
+.destination h3{font-size:29px}
+.hotel-grid,.detail-grid{grid-template-columns:1fr}
+.hotel img{height:205px}
+}
+@media(max-width:360px){
+.hero h1{font-size:47px}
+.time-box{width:69px}
+.time-box strong{font-size:24px}
 }
 </style>
 </head>
+
 <body>
 
 <nav>
-<h2>Kerala, Together</h2>
-<div>
-<a href="#journey">Journey</a>
-<a href="#itinerary">Itinerary</a>
-<a href="#hotels">Hotels</a>
-<a href="#details">Details</a>
+<div class="logo">KERALA FAMILY ESCAPE</div>
+<div class="navlinks">
+<button class="active" onclick="showPage('home',this)">Home</button>
+<button onclick="showPage('itinerary',this)">Itinerary</button>
+<button onclick="showPage('destinations',this)">Destinations</button>
+<button onclick="showPage('hotels',this)">Hotels</button>
+<button onclick="showPage('details',this)">Details</button>
 </div>
 </nav>
 
+<!-- HOME PAGE -->
+
+<main id="home" class="page active">
+
 <header class="hero">
-<div>
-<p>✦ A FAMILY JOURNEY THROUGH GOD'S OWN COUNTRY</p>
-<h1>Kerala<br>Family Holiday</h1>
-<p>From misty tea gardens to peaceful backwaters and beautiful beaches. Six days exploring Kerala together.</p>
-<span class="tag">15–20 December 2026</span>
-<span class="tag">10 Adults + 2 Children</span>
-<span class="tag">6 Days · 5 Nights</span>
+<div class="hero-content">
+<div class="eyebrow">15–20 DECEMBER 2026 · INDIA</div>
+<h1>Kerala<br>Family Escape</h1>
+<p>Discover the beauty of God's Own Country. From breathtaking mountain landscapes to peaceful backwaters and stunning coastal views, a special family adventure awaits.</p>
+<span class="pill">10 Adults + 2 Children</span>
+<span class="pill">6 Days · 5 Nights</span>
+<br>
+<button class="primary-btn" onclick="showPage('itinerary')">EXPLORE THE ITINERARY →</button>
 </div>
 </header>
 
+<div class="countdown-section">
+<h2>Our Adventure Begins In</h2>
+<p>Counting down to 15 December 2026</p>
+<div class="countdown">
+<div class="time-box"><strong id="days">00</strong><span>DAYS</span></div>
+<div class="time-box"><strong id="hours">00</strong><span>HOURS</span></div>
+<div class="time-box"><strong id="minutes">00</strong><span>MINUTES</span></div>
+<div class="time-box"><strong id="seconds">00</strong><span>SECONDS</span></div>
+</div>
+<div id="countdown-message"></div>
+</div>
+
 <div class="stats">
-<div><strong>6</strong>Days</div>
-<div><strong>5</strong>Nights</div>
-<div><strong>5</strong>Destinations</div>
-<div><strong>12</strong>Travellers</div>
+<div class="stat"><strong>6</strong><span>Days</span></div>
+<div class="stat"><strong>5</strong><span>Nights</span></div>
+<div class="stat"><strong>5</strong><span>Destinations</span></div>
+<div class="stat"><strong>12</strong><span>Travellers</span></div>
 </div>
 
-<section class="route" id="journey">
-<h2 class="section">Our Kerala Journey</h2>
-<p class="subtitle">A beautiful journey from the hills of Munnar to the beaches of southern Kerala.</p>
-<div class="route-items">
-<div>✈️<br>Kochi</div>
-<div>🌿<br>Munnar</div>
-<div>🚤<br>Alleppey</div>
-<div>🏖️<br>Varkala</div>
-<div>🌊<br>Kovalam</div>
-<div>✈️<br>Trivandrum</div>
+<div class="container">
+<div class="kicker">Explore your holiday</div>
+<h2 class="heading">Your Kerala Experience</h2>
+<p class="intro">Everything you need for the trip, organised into one place. Select a section to discover more.</p>
+
+<div class="home-links">
+
+<div class="home-card" onclick="showPage('itinerary')">
+<img loading="lazy" src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=700&q=80" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=700'">
+<div class="home-card-content">
+<h3>The Itinerary</h3>
+<p>Explore all six days, sightseeing and travel arrangements.</p>
+<span class="open-link">VIEW ITINERARY →</span>
 </div>
-</section>
+</div>
 
-<section class="days" id="itinerary">
-<h2 class="section">The Itinerary</h2>
-<p class="subtitle">Click on each day to explore the plans and activities.</p>
+<div class="home-card" onclick="showPage('destinations')">
+<img loading="lazy" src="https://images.unsplash.com/photo-1593693411515-c20261bcad6e?auto=format&fit=crop&w=700&q=80" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700'">
+<div class="home-card-content">
+<h3>Destinations</h3>
+<p>Discover the places, scenery and experiences along the route.</p>
+<span class="open-link">EXPLORE PLACES →</span>
+</div>
+</div>
 
-<div class="day">
-<button onclick="toggle(0)">DAY 01 · 15 DECEMBER · KOCHI → MUNNAR <span>＋</span></button>
-<div class="content">
-<p>Arrive at Cochin International Airport at 1:45 PM. Meet the representative and begin the scenic journey towards Munnar.</p>
-<p><b>En route visits:</b></p>
+<div class="home-card" onclick="showPage('hotels')">
+<img loading="lazy" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&q=80" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=700'">
+<div class="home-card-content">
+<h3>Our Hotels</h3>
+<p>See the accommodation and overnight arrangements.</p>
+<span class="open-link">VIEW HOTELS →</span>
+</div>
+</div>
+
+</div>
+</div>
+</main>
+
+<!-- ITINERARY PAGE -->
+
+<section id="itinerary" class="page">
+<div class="container">
+<div class="kicker">15–20 December 2026</div>
+<h2 class="heading">The Itinerary</h2>
+<p class="intro">Six days travelling through Kerala. Tap each day to reveal the full schedule, sightseeing and overnight accommodation.</p>
+
+<div class="day open">
+<button class="day-button" onclick="toggleDay(this)">
+<span class="day-number">01</span>
+<span class="day-info"><strong>Kochi → Munnar</strong><small>Tuesday, 15 December · 130 km · Approx. 4 hours</small></span>
+<span class="arrow">⌄</span>
+</button>
+<div class="day-content">
+<p><b>1:45 PM – Arrival at Kochi</b></p>
+<p>Arrive at Cochin International Airport, Terminal 1. Meet the tour representative and begin the journey to Munnar.</p>
+<p><b>En route sightseeing:</b></p>
 <ul><li>Cheeyappara Waterfalls</li><li>Valara Waterfalls</li></ul>
-<p>Arrive in Munnar, check into the hotel and relax.</p>
-<div class="stay"><b>Overnight stay:</b> Grand Cliff – Kohinoor Manor</div>
+<p>Arrive in Munnar, check in and relax after the journey.</p>
+<div class="stay"><strong>Overnight stay</strong>Grand Cliff – Kohinoor Manor, Munnar</div>
 </div>
 </div>
 
 <div class="day">
-<button onclick="toggle(1)">DAY 02 · 16 DECEMBER · MUNNAR SIGHTSEEING <span>＋</span></button>
-<div class="content">
-<p>After breakfast, enjoy a full day exploring the beautiful hill station of Munnar.</p>
+<button class="day-button" onclick="toggleDay(this)">
+<span class="day-number">02</span>
+<span class="day-info"><strong>Munnar Sightseeing</strong><small>Wednesday, 16 December · Full day</small></span>
+<span class="arrow">⌄</span>
+</button>
+<div class="day-content">
+<p>After breakfast, enjoy a full-day sightseeing tour of Munnar.</p>
 <ul>
 <li>Mattupetty Dam</li>
 <li>Echo Point</li>
 <li>Kundala Lake</li>
 <li>Tea plantations</li>
 <li>Tea Factory</li>
-<li>Eravikulam National Park (subject to availability)</li>
+<li>Eravikulam National Park, subject to opening and availability</li>
 </ul>
-<p>Return to the hotel and relax.</p>
-<div class="stay"><b>Overnight stay:</b> Grand Cliff – Kohinoor Manor</div>
+<p>Return to the hotel and enjoy a relaxing evening.</p>
+<div class="stay"><strong>Overnight stay</strong>Grand Cliff – Kohinoor Manor, Munnar</div>
 </div>
 </div>
 
 <div class="day">
-<button onclick="toggle(2)">DAY 03 · 17 DECEMBER · MUNNAR → ALLEPPEY <span>＋</span></button>
-<div class="content">
-<p>After breakfast, travel to Alleppey, famous for its beautiful backwaters.</p>
-<p>Board the traditional Kerala houseboat around noon and enjoy a relaxing cruise surrounded by coconut palms, paddy fields and village life.</p>
-<p><b>Meals included onboard:</b></p>
-<ul><li>Lunch</li><li>Evening tea and snacks</li><li>Dinner</li><li>Breakfast</li></ul>
-<div class="stay"><b>Overnight stay:</b> Blue Jelly – Super Luxury Houseboat with Upper Deck<br>4 bedrooms + 3 extra beds + 1 without bed</div>
+<button class="day-button" onclick="toggleDay(this)">
+<span class="day-number">03</span>
+<span class="day-info"><strong>Munnar → Alleppey</strong><small>Thursday, 17 December · 170 km · 5–5.5 hours</small></span>
+<span class="arrow">⌄</span>
+</button>
+<div class="day-content">
+<p>After breakfast, check out and travel towards Alleppey, famous for its beautiful backwaters.</p>
+<p>Board the traditional Kerala houseboat around noon and begin a relaxing cruise through the waterways.</p>
+<p>Enjoy views of coconut palms, paddy fields and local village life.</p>
+<p><b>Meals served onboard:</b></p>
+<ul><li>Lunch</li><li>Evening tea and snacks</li><li>Dinner</li><li>Breakfast the following morning</li></ul>
+<div class="stay"><strong>Overnight stay</strong>Blue Jelly – Super Luxury Houseboat with Upper Deck<br>4 bedrooms + 3 extra beds + 1 without bed</div>
 </div>
 </div>
 
 <div class="day">
-<button onclick="toggle(3)">DAY 04 · 18 DECEMBER · ALLEPPEY → VARKALA <span>＋</span></button>
-<div class="content">
-<p>After breakfast, check out from the houseboat. One guest will travel separately to Cochin Airport, while the remaining guests continue towards Varkala.</p>
+<button class="day-button" onclick="toggleDay(this)">
+<span class="day-number">04</span>
+<span class="day-info"><strong>Alleppey → Varkala</strong><small>Friday, 18 December · 110 km · 3–3.5 hours</small></span>
+<span class="arrow">⌄</span>
+</button>
+<div class="day-content">
+<p>After breakfast, check out from the houseboat.</p>
+<p><b>Separate transfer:</b> One guest will travel from Alleppey to Cochin International Airport using a separate air-conditioned Swift Dzire.</p>
+<p>The remaining guests continue towards Varkala.</p>
 <p><b>Explore:</b></p>
 <ul><li>Papanasam Beach</li><li>Varkala Cliff</li></ul>
 <p>Check into the hotel and relax.</p>
-<div class="stay"><b>Overnight stay:</b> Gateway Varkala – IHCL SeleQtions<br>Superior Room</div>
+<div class="stay"><strong>Overnight stay</strong>Gateway Varkala – IHCL SeleQtions<br>Superior Room</div>
 </div>
 </div>
 
 <div class="day">
-<button onclick="toggle(4)">DAY 05 · 19 DECEMBER · VARKALA → KOVALAM <span>＋</span></button>
-<div class="content">
+<button class="day-button" onclick="toggleDay(this)">
+<span class="day-number">05</span>
+<span class="day-info"><strong>Varkala → Kovalam</strong><small>Saturday, 19 December · 55 km · Approx. 2 hours</small></span>
+<span class="arrow">⌄</span>
+</button>
+<div class="day-content">
 <p>After breakfast, check out and proceed towards Kovalam.</p>
 <p><b>En route sightseeing:</b></p>
 <ul>
@@ -163,105 +710,351 @@ nav a{margin:5px}
 <li>Napier Museum</li>
 <li>Poovar Boating</li>
 </ul>
-<p>Continue to Kovalam, check in and enjoy some relaxing beach time.</p>
-<div class="stay"><b>Overnight stay:</b> The Leela Kovalam – Sea View Villa</div>
+<p>Continue to Kovalam, check into the hotel and relax by the beach.</p>
+<div class="stay"><strong>Overnight stay</strong>The Leela Kovalam – Sea View Villa</div>
 </div>
 </div>
 
 <div class="day">
-<button onclick="toggle(5)">DAY 06 · 20 DECEMBER · DEPARTURE <span>＋</span></button>
-<div class="content">
+<button class="day-button" onclick="toggleDay(this)">
+<span class="day-number">06</span>
+<span class="day-info"><strong>Kovalam → Trivandrum</strong><small>Sunday, 20 December · 15 km · Approx. 45 minutes</small></span>
+<span class="arrow">⌄</span>
+</button>
+<div class="day-content">
 <p>After breakfast, check out from the hotel.</p>
-<p>Depending on the flight schedule, enjoy some free time for shopping or relaxation before travelling to Trivandrum International Airport.</p>
-<p>End of a wonderful Kerala family holiday!</p>
+<p>Depending on flight timing, enjoy some free time for shopping or relaxation.</p>
+<p>Transfer to Trivandrum International Airport for departure.</p>
+<div class="stay"><strong>End of holiday</strong>Trivandrum International Airport</div>
 </div>
-</div>
-</section>
-
-<section style="background:#123d35;color:white">
-<h2 class="section" style="color:white">Trip Highlights</h2>
-<p class="subtitle" style="color:#d4e1da">Some of the special experiences along the way.</p>
-<div class="cards">
-<div class="card">
-<img src="https://images.unsplash.com/photo-1593693411515-c20261bcad6e?w=800" alt="Munnar tea gardens">
-<div><h3>Munnar</h3><p>Beautiful tea plantations, lakes and mountain scenery.</p></div>
-</div>
-<div class="card">
-<img src="https://images.unsplash.com/photo-1602301411375-0c4d5e1c1b1b?w=800" alt="Kerala houseboat">
-<div><h3>Alleppey</h3><p>A relaxing houseboat experience through Kerala's backwaters.</p></div>
-</div>
-<div class="card">
-<img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=800" alt="Tropical beach">
-<div><h3>Kovalam</h3><p>Beautiful coastal views and time to relax by the sea.</p></div>
 </div>
 </div>
 </section>
 
-<section class="hotels" id="hotels">
-<h2 class="section">Where We Stay</h2>
-<p class="subtitle">Five nights across four beautiful properties.</p>
+<!-- DESTINATIONS PAGE -->
+
+<section id="destinations" class="page">
+<div class="container">
+<div class="kicker">Explore God's Own Country</div>
+<h2 class="heading">Our Destinations</h2>
+<p class="intro">From cool mountain landscapes to tropical beaches, each stop offers something different.</p>
+
+<div class="destination">
+<div class="destination-photo">
+<img loading="lazy" src="https://images.unsplash.com/photo-1593693411515-c20261bcad6e?auto=format&fit=crop&w=1000&q=85" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000'" alt="Green mountain scenery">
+</div>
+<div>
+<small>15–16 December · 2 nights</small>
+<h3>01. Munnar</h3>
+<p>Known for its rolling tea plantations, misty hills and peaceful mountain scenery, Munnar is the perfect start to the holiday.</p>
+<p>Explore the region's famous lakes, viewpoints, tea factories and national park.</p>
+<span class="visit-tag">Tea Gardens</span>
+<span class="visit-tag">Mattupetty Dam</span>
+<span class="visit-tag">Echo Point</span>
+<span class="visit-tag">Kundala Lake</span>
+</div>
+</div>
+
+<div class="destination">
+<div class="destination-photo">
+<img loading="lazy" src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1000&q=85" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1000'" alt="Water and nature">
+</div>
+<div>
+<small>17 December · 1 night</small>
+<h3>02. Alleppey</h3>
+<p>Alleppey is famous for its beautiful backwaters and traditional Kerala houseboats.</p>
+<p>Spend the afternoon cruising through waterways surrounded by palm trees, paddy fields and local village life, with meals served onboard.</p>
+<span class="visit-tag">Houseboat</span>
+<span class="visit-tag">Backwaters</span>
+<span class="visit-tag">Upper Deck</span>
+</div>
+</div>
+
+<div class="destination">
+<div class="destination-photo">
+<img loading="lazy" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=85" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=1000'" alt="Tropical beach">
+</div>
+<div>
+<small>18 December · 1 night</small>
+<h3>03. Varkala</h3>
+<p>A beautiful coastal destination known for its dramatic cliffside scenery and beach views.</p>
+<p>Visit Papanasam Beach and explore the famous Varkala Cliff before relaxing at the hotel.</p>
+<span class="visit-tag">Papanasam Beach</span>
+<span class="visit-tag">Varkala Cliff</span>
+</div>
+</div>
+
+<div class="destination">
+<div class="destination-photo">
+<img loading="lazy" src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1000&q=85" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1000'" alt="Sea and coastline">
+</div>
+<div>
+<small>19 December · 1 night</small>
+<h3>04. Kovalam</h3>
+<p>Finish the holiday by the sea in Kovalam, with a stay at The Leela and time to relax along the coastline.</p>
+<p>Explore Trivandrum and Poovar on the way before checking in.</p>
+<span class="visit-tag">The Leela</span>
+<span class="visit-tag">Poovar Boating</span>
+<span class="visit-tag">Sea Views</span>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- HOTELS PAGE -->
+
+<section id="hotels" class="page">
+<div class="container">
+<div class="kicker">Your accommodation</div>
+<h2 class="heading">Where We Stay</h2>
+<p class="intro">Four different stays across five nights, including a luxury houseboat experience.</p>
+
 <div class="hotel-grid">
-<div class="hotel"><h3>Grand Cliff – Kohinoor Manor</h3><p>Munnar · 15 & 16 December · 2 nights</p></div>
-<div class="hotel"><h3>Blue Jelly – Super Luxury</h3><p>Alleppey · 17 December · Houseboat with Upper Deck</p></div>
-<div class="hotel"><h3>Gateway Varkala</h3><p>Varkala · 18 December · IHCL SeleQtions</p></div>
-<div class="hotel"><h3>The Leela Kovalam</h3><p>Kovalam · 19 December · Sea View Villa</p></div>
+
+<div class="hotel">
+<img loading="lazy" src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=1000&q=85" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000'" alt="Hotel scenery">
+<div class="hotel-info">
+<small>15 & 16 December · 2 nights</small>
+<h3>Grand Cliff – Kohinoor Manor</h3>
+<p>Munnar · Hotel accommodation</p>
+<span class="hotel-label">Two-night stay</span>
+</div>
+</div>
+
+<div class="hotel">
+<img loading="lazy" src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=85" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=1000'" alt="Boat and water scenery">
+<div class="hotel-info">
+<small>17 December · 1 night</small>
+<h3>Blue Jelly – Super Luxury</h3>
+<p>Alleppey · Traditional houseboat with Upper Deck.</p>
+<p>4 bedrooms, 3 extra beds and 1 arrangement without a bed.</p>
+<span class="hotel-label">All houseboat meals included</span>
+</div>
+</div>
+
+<div class="hotel">
+<img loading="lazy" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=85" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=1000'" alt="Hotel resort">
+<div class="hotel-info">
+<small>18 December · 1 night</small>
+<h3>Gateway Varkala</h3>
+<p>IHCL SeleQtions · Varkala</p>
+<p>Superior Room</p>
+<span class="hotel-label">One-night stay</span>
+</div>
+</div>
+
+<div class="hotel">
+<img loading="lazy" src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1000&q=85" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1000'" alt="Luxury resort">
+<div class="hotel-info">
+<small>19 December · 1 night</small>
+<h3>The Leela Kovalam</h3>
+<p>Kovalam · Sea View Villa</p>
+<span class="hotel-label">One-night stay</span>
+</div>
+</div>
+
+</div>
+
+<div class="notice">
+Accommodation configuration in the confirmation changes for the hotel nights on 18 and 19 December: 4 double rooms, 2 extra beds and 1 arrangement without a bed. Confirm the final room allocation with the tour operator.
+</div>
 </div>
 </section>
 
-<section id="details">
-<h2 class="section">Important Information</h2>
-<div class="details">
-<div class="box">
-<h3>🚐 Transport</h3>
+<!-- DETAILS PAGE -->
+
+<section id="details" class="page">
+<div class="container">
+<div class="kicker">Everything you need to know</div>
+<h2 class="heading">Travel Details</h2>
+<p class="intro">Important arrangements and information from the confirmed Kerala tour package.</p>
+
+<div class="detail-grid">
+
+<div class="detail-box">
+<h3>✈️ Arrival Information</h3>
+<ul>
+<li><b>Date:</b> 15 December 2026</li>
+<li><b>Airport:</b> Cochin International Airport</li>
+<li><b>Terminal:</b> Terminal 1</li>
+<li><b>Arrival time:</b> 1:45 PM</li>
+<li><b>Pick-up:</b> Airport</li>
+</ul>
+</div>
+
+<div class="detail-box">
+<h3>✈️ Departure Information</h3>
+<ul>
+<li><b>Date:</b> 20 December 2026</li>
+<li><b>Airport:</b> Trivandrum International Airport</li>
+<li><b>Drop-off:</b> Airport</li>
+<li><b>Transfer:</b> Approx. 45 minutes from Kovalam</li>
+</ul>
+</div>
+
+<div class="detail-box">
+<h3>🚐 Transportation</h3>
 <ul>
 <li>14-seater air-conditioned Urbania</li>
-<li>Separate Swift Dzire airport transfer for one guest on 18 December</li>
 <li>English-speaking driver</li>
+<li>Separate air-conditioned Swift Dzire transfer from Alleppey to Cochin Airport for one guest on 18 December</li>
+<li>Fuel charges</li>
+<li>Parking and toll charges</li>
+<li>Driver allowance</li>
 </ul>
 </div>
-<div class="box">
-<h3>✓ Included</h3>
+
+<div class="detail-box">
+<h3>🍽️ Meals</h3>
 <ul>
-<li>Accommodation</li>
+<li>Daily breakfast at the hotels</li>
+<li>Houseboat lunch</li>
+<li>Houseboat evening tea and snacks</li>
+<li>Houseboat dinner</li>
+<li>Houseboat breakfast</li>
+</ul>
+<p>Extra meals and drinks are not included.</p>
+</div>
+
+<div class="detail-box">
+<h3>✓ Package Includes</h3>
+<ul>
+<li>Accommodation as specified</li>
 <li>Daily breakfast</li>
 <li>All houseboat meals</li>
-<li>Fuel, parking and toll charges</li>
-<li>Driver allowance and applicable taxes</li>
+<li>Airport arrival assistance</li>
+<li>Transportation as specified</li>
+<li>English-speaking driver</li>
+<li>Applicable taxes</li>
 </ul>
 </div>
-<div class="box">
-<h3>Not Included</h3>
+
+<div class="detail-box">
+<h3>✕ Package Excludes</h3>
 <ul>
-<li>Flights and train tickets</li>
-<li>Entrance fees and optional activities</li>
+<li>Flight and train tickets</li>
+<li>Entrance fees and activity charges not specifically included</li>
 <li>Extra meals and drinks</li>
-<li>Personal expenses and tips</li>
+<li>Tips and gratuities</li>
+<li>Telephone and laundry charges</li>
+<li>Personal expenses</li>
+<li>Optional activities not specifically included</li>
 </ul>
 </div>
-<div class="box">
-<h3>Travel Reminders</h3>
+
+<div class="detail-box">
+<h3>📌 Important Reminders</h3>
 <ul>
-<li>Temple entry is subject to timings and dress code.</li>
-<li>National Park visit subject to availability.</li>
-<li>Museums and zoo are closed on Mondays.</li>
+<li>Eravikulam National Park is subject to opening and availability.</li>
+<li>Temple entry depends on timings, dress code and entry regulations.</li>
+<li>Museums and the zoo are closed on Mondays.</li>
 <li>Driver details will be shared one day before arrival.</li>
+<li>Flight name and number need to be updated with the operator.</li>
 </ul>
 </div>
+
+<div class="detail-box">
+<h3>👨‍👩‍👧‍👦 Group Information</h3>
+<ul>
+<li>10 adults</li>
+<li>2 children aged 11 and 8</li>
+<li>14-seater Urbania</li>
+<li>4 double rooms</li>
+<li>3 extra beds and 1 without bed for the initial room configuration</li>
+</ul>
+</div>
+
+</div>
+
+<div class="notice">
+All information is based on the supplied tour confirmation. Sightseeing visits, opening times and entry arrangements are subject to local conditions. Please confirm final timings and arrangements with the tour operator.
+</div>
+
 </div>
 </section>
 
 <footer>
-<h2>Kerala, Together ❤️</h2>
+<h2>KERALA FAMILY ESCAPE</h2>
 <p>15–20 December 2026</p>
-<p>A family holiday to remember.</p>
+<p>Six days. Five nights. A lifetime of memories.</p>
 </footer>
 
 <script>
-function toggle(i){
-const panels=document.querySelectorAll('.content');
-const panel=panels[i];
-panel.classList.toggle('show');
+
+/* NAVIGATION: SHOW ONE PAGE AT A TIME */
+
+function showPage(pageId,button){
+
+document.querySelectorAll('.page').forEach(page=>{
+page.classList.remove('active');
+});
+
+document.getElementById(pageId).classList.add('active');
+
+document.querySelectorAll('.navlinks button').forEach(btn=>{
+btn.classList.remove('active');
+});
+
+if(button){
+button.classList.add('active');
+}else{
+const buttons=document.querySelectorAll('.navlinks button');
+const names=['home','itinerary','destinations','hotels','details'];
+const index=names.indexOf(pageId);
+if(index>=0) buttons[index].classList.add('active');
 }
+
+window.scrollTo({top:0,behavior:'smooth'});
+
+}
+
+/* DAILY ITINERARY EXPANSION */
+
+function toggleDay(button){
+
+const day=button.parentElement;
+day.classList.toggle('open');
+
+}
+
+/* COUNTDOWN TO KERALA */
+
+function updateCountdown(){
+
+const target=new Date("2026-12-15T00:00:00+05:30").getTime();
+const now=Date.now();
+const difference=target-now;
+
+if(difference<=0){
+
+document.getElementById("days").textContent="00";
+document.getElementById("hours").textContent="00";
+document.getElementById("minutes").textContent="00";
+document.getElementById("seconds").textContent="00";
+
+document.getElementById("countdown-message").textContent=
+"Our Kerala adventure has begun!";
+
+return;
+}
+
+const days=Math.floor(difference/86400000);
+const hours=Math.floor((difference/3600000)%24);
+const minutes=Math.floor((difference/60000)%60);
+const seconds=Math.floor((difference/1000)%60);
+
+document.getElementById("days").textContent=days;
+document.getElementById("hours").textContent=String(hours).padStart(2,"0");
+document.getElementById("minutes").textContent=String(minutes).padStart(2,"0");
+document.getElementById("seconds").textContent=String(seconds).padStart(2,"0");
+
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
 </script>
+
 </body>
 </html>
