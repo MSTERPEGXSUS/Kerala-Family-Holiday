@@ -5,7 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kerala Family Escape | December 2026</title>
-
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#174b3b">
 <style>
 :root {
   --green: #174b3b;
@@ -730,6 +731,14 @@ function clearNotes() {
   });
 }
 </script>
-
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("Kerala app is ready!"))
+      .catch(error => console.error("App setup error:", error));
+  });
+}
+</script>  
 </body>
 </html>
