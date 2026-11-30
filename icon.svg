@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="112" fill="#173c32"/>
-<path d="M0 370Q130 290 250 370T512 350V512H0Z" fill="#285b49"/>
-<circle cx="370" cy="125" r="48" fill="#c5a36b"/>
-<path d="M95 310L420 145L280 330L250 245Z" fill="#f6f5ef"/>
-<path d="M250 245L420 145L310 275Z" fill="#c5a36b"/>
-<path d="M95 310L250 245L280 330Z" fill="#d9e4d8"/>
-</svg>
