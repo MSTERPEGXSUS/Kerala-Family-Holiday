@@ -1,15 +1,31 @@
-# Kerala Family Escape
+# Kerala Family Escape (no login, shared Firestore sync)
 
-A static, no-login family holiday planner for GitHub Pages.
+This GitHub Pages site uses Firebase Firestore to sync planner notes across devices. There is no login. Anyone who can access the site can read and edit the shared planner.
 
-## Files
-- `index.html` — itinerary and planner
-- `styles.css` — responsive design
-- `app.js` — browser-local notes and planner saving
-- `manifest.json`, `service-worker.js`, `assets/icon.svg` — install/offline support
+## Firebase setup
 
-## Publish
-Upload the contents of this folder to the root of the `main` branch in `MSTERPEGXSUS/Kerala-Family-Holiday`. Keep `index.html` at the repository root. GitHub Pages should remain set to `main` and `/(root)`.
+1. Open the Firebase project `kerala-family-escape-i`.
+2. Open **Firestore Database** and create the database if it does not already exist. Use the existing database if already created.
+3. Open the **Rules** tab.
+4. Replace the rules with the following and click **Publish**:
 
-## Important
-There is no login, account system, or server-side storage. Anyone with the website link can view the public site. Notes are saved only in the browser and device where they are entered; they do not automatically sync to other people's devices. The Kids, Adults and Family note areas are organisational sections, not private areas. Do not put sensitive information in this public website.
+```javascript
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /holidayPlanner/shared {
+      allow read, write: if true;
+    }
+  }
+}
+```
+
+These deliberately public rules allow anyone to read and edit this one planner document. Do not store sensitive information in it.
+
+## Deploy
+
+Upload all files and folders in this package to the root of the GitHub repository, replacing files with matching names. Commit to `main`. GitHub Pages should redeploy automatically.
+
+Open `https://msterpegxsus.github.io/Kerala-Family-Holiday/` and test by adding a note. Open the same URL on another device to check that it appears there too.
+
+Cloudflare Worker and Firebase Authentication are not used by this version.
