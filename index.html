@@ -2,7 +2,13 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d5b50"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Kerala Escape"><link rel="apple-touch-icon" href="./assets/apple-touch-icon.png"><title>Kerala Family Escape</title><link rel="manifest" href="./manifest.json"><link rel="icon" href="./assets/icon.svg"><link rel="stylesheet" href="./styles.css"></head><body>
 <div id="app"><header><a class="brand" href="#home"><span class="mark small">K</span><span>Kerala Family Escape<small>11–30 December 2026</small></span></a><span class="tag">Open access · No login</span></header><main>
 <section id="home" class="hero app-section active"><p class="eyebrow">THE PANDA FAMILY · DECEMBER 2026</p><h1>One family.<br>One unforgettable journey.</h1><p>From Bhubaneswar to the hills, backwaters and coast of Kerala.</p><div class="pills"><span>12 travellers</span><span>15–20 Dec · Kerala</span><span>Family planner</span></div></section>
-<div class="stats"><article><b>12</b><span>Family travellers</span></article><article><b>6</b><span>Kerala days</span></article><article><b>4</b><span>Kerala stops</span></article><article><b>11–30</b><span>December 2026</span></article></div>
+
+<section class="countdown-card" aria-live="polite">
+  <p class="eyebrow">THE HOLIDAY IS GETTING CLOSER</p>
+  <div class="countdown-number" id="tripCountdown">Loading...</div>
+  <p id="countdownCaption">Until the family journey begins</p>
+</section>
+\n<div class="stats"><article><b>12</b><span>Family travellers</span></article><article><b>6</b><span>Kerala days</span></article><article><b>4</b><span>Kerala stops</span></article><article><b>11–30</b><span>December 2026</span></article></div>
 <nav><a href="#journey">Journey</a><a href="#kerala">Kerala itinerary</a><a href="#bhubaneswar">Bhubaneswar</a><a href="#stays">Stays</a><a href="#notes">Family notes</a></nav>
 <section id="journey" class="section app-section"><p class="eyebrow">THE BIG PICTURE</p><h2>Travel overview</h2><div class="timeline"><article><b>11–14 DEC</b><div><h3>London and Bhubaneswar</h3><p>Four travel from London via New Delhi. Eight are already in Bhubaneswar. The group spends 12–14 December together there.</p></div></article><article><b>15–20 DEC</b><div><h3>Kerala family trip</h3><p>All 12 travel from Bhubaneswar to Kochi, then visit Munnar, Alleppey, Varkala and Kovalam before returning to Bhubaneswar on 20 December.</p></div></article><article><b>21–28 DEC</b><div><h3>Bhubaneswar family days</h3><p>Eight family members remain in Bhubaneswar. Add activities and plans below.</p></div></article><article><b>29–30 DEC</b><div><h3>Return to London</h3><p>Four travel from Bhubaneswar to New Delhi on 29 December, then to London on 30 December.</p></div></article></div></section>
 <section id="kerala" class="section app-section"><p class="eyebrow">15–20 DECEMBER</p><h2>Kerala itinerary</h2><p class="muted">Private 14-seater AC Urbania/minibus for local transfers.</p><div class="days">
@@ -22,6 +28,41 @@
 <article><h3>Family notes</h3><textarea id="familyNotes" class="family-notes" placeholder="Packing reminders, bookings, flight details and messages..."></textarea></article>
 </div><div class="save"><span id="saveMessage" class="muted"></span><button id="saveNotes" class="primary">Save notes</button></div></section>
 </main>
+
+<div id="installPopup" class="install-overlay" role="dialog" aria-modal="true" aria-labelledby="installTitle" hidden>
+  <div class="install-modal">
+    <button type="button" class="install-close" id="closeInstallPopup" aria-label="Close installation guide">×</button>
+    <div class="install-modal-icon">⌂</div>
+    <p class="eyebrow">KEEP THE FAMILY PLANNER CLOSE</p>
+    <h2 id="installTitle">Add Kerala Family Escape to your phone</h2>
+    <p class="install-intro">Save the planner to your Home Screen for quick, app-like access. It is free and does not need an account.</p>
+    <div id="iosInstallInstructions" class="install-instructions">
+      <h3>For iPhone</h3>
+      <ol>
+        <li>Open this page in <b>Safari</b>.</li>
+        <li>Tap the <b>Share</b> icon.</li>
+        <li>Choose <b>Add to Home Screen</b>.</li>
+        <li>Tap <b>Add</b> to finish.</li>
+      </ol>
+      <p class="install-small">If you are viewing this inside another app, use its Share or browser menu to open the page in Safari first.</p>
+    </div>
+    <div id="androidInstallInstructions" class="install-instructions" hidden>
+      <h3>For Android</h3>
+      <p>Use the button below if Chrome offers installation. Otherwise, open Chrome's <b>⋮ menu</b> and choose <b>Install app</b> or <b>Add to Home screen</b>.</p>
+      <button type="button" id="popupAndroidInstall" class="primary install-cta" hidden>Install app</button>
+    </div>
+    <div id="otherInstallInstructions" class="install-instructions" hidden>
+      <h3>For other devices</h3>
+      <p>Open the browser menu and look for <b>Install app</b> or <b>Add to Home Screen</b>, if available.</p>
+    </div>
+    <div class="install-modal-actions">
+      <button type="button" id="installGotIt" class="primary">Got it</button>
+      <button type="button" id="installLater" class="secondary">Maybe later</button>
+    </div>
+    <p class="install-small" id="installPopupStatus" aria-live="polite"></p>
+  </div>
+</div>
+
 <nav class="bottom-nav" aria-label="App navigation">
   <button class="active" type="button" data-tab="home"><span class="nav-icon">⌂</span><small>Home</small></button>
   <button type="button" data-tab="journey"><span class="nav-icon">✈</span><small>Journey</small></button>
@@ -30,4 +71,80 @@
   <button type="button" data-tab="stays"><span class="nav-icon">⌂</span><small>Stays</small></button>
   <button type="button" data-tab="notes"><span class="nav-icon">☷</span><small>Notes</small></button>
 </nav>
-<footer>KERALA FAMILY ESCAPE · DECEMBER 2026</footer></div><script>document.addEventListener("DOMContentLoaded",()=>{const tabs=[...document.querySelectorAll("[data-tab]")];const pages=[...document.querySelectorAll(".app-section")];function show(id){pages.forEach(p=>p.classList.toggle("active",p.id===id));tabs.forEach(t=>{const on=t.dataset.tab===id;t.classList.toggle("active",on);t.setAttribute("aria-current",on?"page":"false")});window.scrollTo({top:0,behavior:"smooth"});}tabs.forEach(t=>t.addEventListener("click",()=>show(t.dataset.tab)));});</script><script type="module" src="./app.js"></script></body></html>
+<footer>KERALA FAMILY ESCAPE · DECEMBER 2026</footer></div>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+  const tabs=[...document.querySelectorAll("[data-tab]")];
+  const pages=[...document.querySelectorAll(".app-section")];
+  function show(id){
+    pages.forEach(p=>p.classList.toggle("active",p.id===id));
+    tabs.forEach(t=>{const on=t.dataset.tab===id;t.classList.toggle("active",on);t.setAttribute("aria-current",on?"page":"false")});
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  tabs.forEach(t=>t.addEventListener("click",()=>show(t.dataset.tab)));
+
+  // Countdown to the first travel day. The trip date itself displays TODAY.
+  const target = new Date(2026, 11, 11);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const daysLeft = Math.round((target - today) / 86400000);
+  const number = document.getElementById("tripCountdown");
+  const caption = document.getElementById("countdownCaption");
+  if (number && caption) {
+    if (daysLeft > 1) { number.textContent = daysLeft + " days"; caption.textContent = "until the family journey begins"; }
+    else if (daysLeft === 1) { number.textContent = "1 day"; caption.textContent = "until the family journey begins"; }
+    else if (daysLeft === 0) { number.textContent = "TODAY"; caption.textContent = "The family journey starts today!"; }
+    else { number.textContent = "The journey has begun"; caption.textContent = "Have an unforgettable family holiday"; }
+  }
+
+  // Installation pop-up: show once per browser unless dismissed, and never
+  // show while the site is already running as an installed Home Screen app.
+  const popup = document.getElementById("installPopup");
+  const closeButtons = ["closeInstallPopup","installGotIt","installLater"]
+    .map(id=>document.getElementById(id)).filter(Boolean);
+  const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isAndroid = /android/i.test(navigator.userAgent);
+  const iosGuide = document.getElementById("iosInstallInstructions");
+  const androidGuide = document.getElementById("androidInstallInstructions");
+  const otherGuide = document.getElementById("otherInstallInstructions");
+  if (iosGuide) iosGuide.hidden = !isIOS;
+  if (androidGuide) androidGuide.hidden = !isAndroid;
+  if (otherGuide) otherGuide.hidden = isIOS || isAndroid;
+
+  function closePopup(){
+    if (popup) popup.hidden = true;
+    try { localStorage.setItem("keralaInstallPopupDismissed","1"); } catch(e) {}
+  }
+  closeButtons.forEach(button=>button.addEventListener("click",closePopup));
+  if (popup && !standalone) {
+    let dismissed = false;
+    try { dismissed = localStorage.getItem("keralaInstallPopupDismissed") === "1"; } catch(e) {}
+    if (!dismissed) setTimeout(()=>{ popup.hidden = false; }, 1800);
+  }
+
+  let installPrompt = null;
+  const popupInstallButton = document.getElementById("popupAndroidInstall");
+  window.addEventListener("beforeinstallprompt", event=>{
+    event.preventDefault();
+    installPrompt = event;
+    if (popupInstallButton) popupInstallButton.hidden = false;
+  });
+  if (popupInstallButton) popupInstallButton.addEventListener("click",async()=>{
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    const result = await installPrompt.userChoice;
+    const status = document.getElementById("installPopupStatus");
+    if (status) status.textContent = result.outcome === "accepted"
+      ? "Installation started. Follow the browser's instructions."
+      : "You can install it later from Chrome's menu.";
+    installPrompt = null;
+    popupInstallButton.hidden = true;
+  });
+  window.addEventListener("appinstalled",()=>{
+    if (popup) popup.hidden = true;
+    try { localStorage.setItem("keralaInstallPopupDismissed","1"); } catch(e) {}
+  });
+});
+</script><script type="module" src="./app.js"></script></body></html>

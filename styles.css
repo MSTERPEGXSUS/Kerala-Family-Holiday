@@ -17,3 +17,39 @@ footer{padding-bottom:35px}
 @media(min-width:900px){.bottom-nav{bottom:18px}.bottom-nav button{padding:8px}.bottom-nav button small{font-size:11px}}
 @media(max-width:420px){.bottom-nav{width:calc(100% - 18px);padding-left:5px;padding-right:5px}.bottom-nav button small{font-size:9px}.bottom-nav button .nav-icon{font-size:19px}}
 @media(prefers-reduced-motion:reduce){main > .app-section.active{animation:none}}
+
+/* Countdown and phone installation guide */
+.countdown-card{margin:18px 0 8px;padding:24px;border-radius:20px;background:linear-gradient(120deg,#fff,#edf6ef);border:1px solid var(--line);text-align:center}
+.countdown-card .eyebrow{margin:0}
+.countdown-number{font:700 clamp(2.3rem,7vw,3.6rem) 'Playfair Display',serif;color:var(--g);margin:5px 0}
+.countdown-card p:last-child{margin:0;color:var(--muted)}
+.install-section{padding:32px 0 12px}
+.install-section h2{font:700 2rem 'Playfair Display',serif;margin:5px 0 10px}
+.install-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.install-grid article{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.install-grid h3{font:700 1.25rem 'Playfair Display',serif;margin:0 0 10px;color:var(--g)}
+.install-grid p,.install-grid li{font-size:.9rem;line-height:1.6;color:var(--muted)}
+.install-grid ol{padding-left:22px}
+.install-tip{font-size:.78rem!important}
+.install-action{margin-top:8px}
+@media(max-width:700px){.install-grid{grid-template-columns:1fr}}
+
+
+/* Automatic install prompt shown on the page */
+.install-overlay[hidden], .install-instructions[hidden], .install-cta[hidden] { display:none !important; }
+.install-overlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(9,28,25,.62);backdrop-filter:blur(5px)}
+.install-modal{position:relative;width:min(100%,470px);max-height:calc(100dvh - 36px);overflow:auto;background:#fff;border-radius:24px;padding:28px;box-shadow:0 24px 80px rgba(0,0,0,.25);color:#173b35}
+.install-close{position:absolute;right:16px;top:12px;border:0;background:#f0f4f1;border-radius:50%;width:36px;height:36px;font-size:25px;line-height:1;color:#244a42}
+.install-modal-icon{width:48px;height:48px;border-radius:15px;background:#e8f3ed;display:grid;place-items:center;font-size:27px;color:#0d5b50;margin-bottom:16px}
+.install-modal h2{font-size:clamp(1.65rem,6vw,2.1rem);line-height:1.15;margin:7px 34px 10px 0}
+.install-intro{line-height:1.55;color:#61736e}
+.install-instructions{background:#f5f8f6;border-radius:16px;padding:16px 18px;margin:18px 0}
+.install-instructions h3{margin:0 0 8px;color:#0d5b50}
+.install-instructions p,.install-instructions li{line-height:1.55;color:#435b55;font-size:.92rem}
+.install-instructions ol{padding-left:22px;margin:8px 0}
+.install-small{font-size:.78rem!important;color:#71817c!important;line-height:1.45}
+.install-modal-actions{display:flex;gap:10px;flex-wrap:wrap}
+.install-modal-actions button{flex:1;min-width:110px}
+.install-modal .secondary{background:#edf2ef;color:#31534b;border:0;border-radius:12px;padding:12px 16px;font-weight:600}
+.install-cta{margin-top:8px}
+@media(max-width:420px){.install-modal{padding:23px 20px;border-radius:20px}}

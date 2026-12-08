@@ -40,3 +40,13 @@ Cloudflare Worker and Firebase Authentication are not used by this version.
 5. Tap **Add**. The Kerala Escape icon will appear on the Home Screen.
 
 This is a free installable web app (PWA), not an App Store listing. Shared notes continue to sync through Firestore when online.
+
+
+## Phone installation
+- iPhone: open the site in Safari, tap Share, then Add to Home Screen.
+- Android: open the site in Chrome and use Install app if offered, or Chrome menu > Install app / Add to Home screen.
+- The Android install button appears when Chrome exposes its native install prompt. The site cannot silently install itself.
+- The home page countdown counts down to 11 December 2026, displays TODAY on 11 December, and changes to a holiday message after the start date.
+
+
+The install guide is displayed as an automatic on-page pop-up for visitors. It appears after a short delay and can be dismissed. It is hidden when the website is already running as an installed app.
