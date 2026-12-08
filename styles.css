@@ -17,19 +17,3 @@ footer{padding-bottom:35px}
 @media(min-width:900px){.bottom-nav{bottom:18px}.bottom-nav button{padding:8px}.bottom-nav button small{font-size:11px}}
 @media(max-width:420px){.bottom-nav{width:calc(100% - 18px);padding-left:5px;padding-right:5px}.bottom-nav button small{font-size:9px}.bottom-nav button .nav-icon{font-size:19px}}
 @media(prefers-reduced-motion:reduce){main > .app-section.active{animation:none}}
-
-/* Countdown and phone installation guide */
-.countdown-card{margin:18px 0 8px;padding:24px;border-radius:20px;background:linear-gradient(120deg,#fff,#edf6ef);border:1px solid var(--line);text-align:center}
-.countdown-card .eyebrow{margin:0}
-.countdown-number{font:700 clamp(2.3rem,7vw,3.6rem) 'Playfair Display',serif;color:var(--g);margin:5px 0}
-.countdown-card p:last-child{margin:0;color:var(--muted)}
-.install-section{padding:32px 0 12px}
-.install-section h2{font:700 2rem 'Playfair Display',serif;margin:5px 0 10px}
-.install-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
-.install-grid article{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
-.install-grid h3{font:700 1.25rem 'Playfair Display',serif;margin:0 0 10px;color:var(--g)}
-.install-grid p,.install-grid li{font-size:.9rem;line-height:1.6;color:var(--muted)}
-.install-grid ol{padding-left:22px}
-.install-tip{font-size:.78rem!important}
-.install-action{margin-top:8px}
-@media(max-width:700px){.install-grid{grid-template-columns:1fr}}
