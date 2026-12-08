@@ -50,3 +50,7 @@ This is a free installable web app (PWA), not an App Store listing. Shared notes
 
 
 The install guide is displayed as an automatic on-page pop-up for visitors. It appears after a short delay and can be dismissed. It is hidden when the website is already running as an installed app.
+
+
+## Apple Home Screen icon fix
+The Apple touch icon is now a dedicated 180 × 180 PNG, linked using the full GitHub Pages project path and included as a PNG manifest fallback. After deploying, remove the old Home Screen shortcut and add the website again from Safari so iOS fetches the new icon.
